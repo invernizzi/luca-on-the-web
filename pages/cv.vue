@@ -185,9 +185,17 @@
             <span
               v-if="itemGithubStats(item)"
               :title="`${itemGithubStats(item)?.starsFormatted} GitHub stars · ${itemGithubStats(item)?.forksFormatted} forks`"
-              class="font-mono text-xs px-2 py-[3px] rounded-[6px] whitespace-nowrap tabular-nums border text-primary bg-primary/[0.12] border-primary/[0.38] font-medium"
+              class="inline-flex items-center gap-1 font-mono text-xs px-2 py-[3px] rounded-[6px] whitespace-nowrap tabular-nums border text-primary bg-primary/[0.12] border-primary/[0.38] font-medium"
             >
-              ★ {{ itemGithubStats(item)?.starsFormatted }} stars
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-3 h-3 fill-current shrink-0"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z" />
+              </svg>
+              <span>{{ itemGithubStats(item)?.starsFormatted }} stars</span>
             </span>
           </div>
         </article>
@@ -274,7 +282,7 @@ const itemGithubStats = (item: TimelineItem) => {
   top: 10px;
   bottom: 10px;
   width: 2px;
-  background: linear-gradient(180deg, var(--ui-primary) 0%, rgba(255, 157, 2, 0.25) 100%);
+  background: linear-gradient(180deg, var(--color-primary) 0%, rgba(255, 157, 2, 0.25) 100%);
 }
 
 .cv-item {
@@ -288,7 +296,7 @@ const itemGithubStats = (item: TimelineItem) => {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: var(--ui-primary);
+  background: var(--color-primary);
   border: 3px solid var(--color-background);
   box-shadow: 0 0 0 1px rgba(255, 157, 2, 0.5);
 }
@@ -296,6 +304,6 @@ const itemGithubStats = (item: TimelineItem) => {
 .cv-dot-muted {
   background: var(--color-surface-elevated);
   border-color: var(--color-background);
-  box-shadow: 0 0 0 2px var(--ui-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
 }
 </style>

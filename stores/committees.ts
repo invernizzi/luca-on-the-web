@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
-import { ref, computed } from "vue";
+import { defineStore, skipHydrate } from "pinia";
+import { shallowRef, computed } from "vue";
 
 export interface CommitteeParticipation {
   conference: string;
@@ -8,7 +8,7 @@ export interface CommitteeParticipation {
 }
 
 export const useCommitteesStore = defineStore("committees", () => {
-  const participations = ref<CommitteeParticipation[]>([
+  const participations = shallowRef<CommitteeParticipation[]>([
     {
       conference: "APWG Symposium on Electronic Crime Research (ECRIME)",
       year: 2016,
@@ -141,7 +141,7 @@ export const useCommitteesStore = defineStore("committees", () => {
   });
 
   return {
-    participations,
+    participations: skipHydrate(participations),
     allParticipations,
     participationsByYear,
     uniqueConferences,

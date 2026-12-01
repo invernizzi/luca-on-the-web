@@ -10,7 +10,11 @@
 	"name": "luca",
 	"compatibility_date": "2025-04-24",
 	"main": "./.output/server/index.mjs",
-	"assets": { "directory": "./.output/public/", "binding": "ASSETS" },
+	"assets": {
+		"directory": "./.output/public/",
+		"binding": "ASSETS",
+		"html_handling": "drop-trailing-slash"
+	},
 	"observability": {
 		"enabled": true
 	}

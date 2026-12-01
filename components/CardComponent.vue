@@ -25,19 +25,27 @@
           ]"
         >
           <template v-if="to">
-            <NuxtLink
-              :to="to"
-              external
+            <a
+              :href="to"
               target="_blank"
               rel="noopener noreferrer"
               class="hover:text-primary transition-colors"
             >
               <span>{{ title }}</span>
-              <span
-                class="inline-block text-primary text-sm ml-1.5 font-normal align-[0.04em]"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="inline-block w-3.5 h-3.5 text-primary ml-1.5 align-[-0.1em]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 aria-hidden="true"
-              >↗</span>
-            </NuxtLink>
+              >
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
           </template>
           <template v-else>
             <span :class="{ 'group-hover/card:text-primary transition-colors': interactive }">

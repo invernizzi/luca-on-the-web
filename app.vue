@@ -23,7 +23,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--ui-primary);
+  background-color: var(--color-primary);
   color: var(--color-background);
 }
 
@@ -36,7 +36,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ui-primary);
+  background: var(--color-primary);
   border-radius: 4px;
 }
 </style>

@@ -1,8 +1,37 @@
+import tailwindcss from "@tailwindcss/vite";
+import scholarPublications from "./assets/scholar_publications.json";
+
+const academicPaperCount = scholarPublications.filter(
+  (pub) => !("venue" in pub && typeof pub.venue === "string" && /github/i.test(pub.venue)),
+).length;
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-04-24",
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV === "development" },
   ssr: true,
+
+  runtimeConfig: {
+    public: {
+      academicPaperCount,
+    },
+  },
+
+  features: {
+    inlineStyles: true,
+  },
+
+  experimental: {
+    appManifest: false,
+    defaults: {
+      nuxtLink: {
+        prefetchOn: {
+          visibility: false,
+          interaction: true,
+        },
+      },
+    },
+  },
 
   routeRules: {
     "/**": {
@@ -10,8 +39,29 @@ export default defineNuxtConfig({
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
+        "Cross-Origin-Opener-Policy": "same-origin",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      },
+    },
+    "/images/**": {
+      headers: {
+        "Cache-Control": "public, max-age=2592000",
+      },
+    },
+    "/favicon.svg": {
+      headers: {
+        "Cache-Control": "public, max-age=2592000",
+      },
+    },
+    "/favicon.ico": {
+      headers: {
+        "Cache-Control": "public, max-age=2592000",
+      },
+    },
+    "/apple-touch-icon.png": {
+      headers: {
+        "Cache-Control": "public, max-age=2592000",
       },
     },
     "/meet": {
@@ -22,13 +72,8 @@ export default defineNuxtConfig({
   modules: [
     "@nuxt/eslint",
     "@nuxt/fonts",
-    "@nuxt/icon",
-    "@nuxt/image",
-    "@nuxt/ui",
-    "@nuxt/test-utils/module",
     "@pinia/nuxt",
     "@nuxtjs/sitemap",
-    "@nuxtjs/robots",
     "nuxt-link-checker",
     "nitro-cloudflare-dev",
   ],
@@ -37,23 +82,8 @@ export default defineNuxtConfig({
     url: "https://lucainvernizzi.net",
     name: "Luca Invernizzi",
   },
-  // Image configuration.
-  image: {
-    quality: 80,
-    format: ["webp"],
-  },
-  icon: {
-    clientBundle: {
-      // scan all components in the project and include icons (dynamic names will not be detected)
-      scan: true,
-      // include all custom collections in the client bundle
-      includeCustomCollections: true,
-      // guard for uncompressed bundle size, will fail the build if exceeds
-      sizeLimitKb: 256,
-    },
-  },
-  ui: {
-    colorMode: false,
+  sitemap: {
+    zeroRuntime: true,
   },
   nitro: {
     prerender: {
@@ -80,21 +110,24 @@ export default defineNuxtConfig({
   // Families are referenced from the `--font-*` tokens in assets/css/main.css;
   // @nuxt/fonts downloads and self-hosts them at build time.
   fonts: {
-    // The site is English with occasional accented names: skip the Cyrillic,
-    // Greek and Vietnamese subsets (each adds @font-face rules per weight).
     defaults: {
-      subsets: ["latin", "latin-ext"],
+      subsets: ["latin"],
+      styles: ["normal"],
     },
     families: [
       {
         name: "Manrope",
         provider: "google",
-        weights: [400, 500, 600, 700],
+        weights: ["400 700"],
+        fallbacks: [],
+        preload: true,
       },
       {
         name: "IBM Plex Mono",
         provider: "google",
         weights: [400, 500],
+        fallbacks: [],
+        preload: { subsets: ["latin"], styles: ["normal"], weights: [400, 500] },
       },
     ],
   },
@@ -123,6 +156,7 @@ export default defineNuxtConfig({
     client: false, // Disable source maps for client-side code
   },
   vite: {
+    plugins: [tailwindcss()],
     build: {
       sourcemap: false, // Disable source map generation
       minify: "terser", // Use Terser for minification
@@ -135,15 +169,6 @@ export default defineNuxtConfig({
           drop_debugger: true, // Remove debugger statements
         },
       },
-      rollupOptions: {
-        output: {
-          manualChunks(id) {
-            if (id.includes("node_modules")) {
-              return id.toString().split("node_modules/")?.[1]?.split("/")[0];
-            }
-          },
-        },
-      },
-     },
+    },
   },
 });

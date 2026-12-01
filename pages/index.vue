@@ -4,18 +4,16 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 mb-10">
       <div class="p-1 rounded-full border-2 border-primary bg-background shrink-0">
         <div class="w-28 h-28 rounded-full overflow-hidden">
-          <LazyNuxtPicture
-            hydrate-on-visible
-            width="400"
-            height="400"
-            src="/images/face.webp"
+          <img
+            src="/images/face-112.webp"
+            srcset="/images/face-112.webp 1x, /images/face-224.webp 2x"
+            width="112"
+            height="112"
+            fetchpriority="high"
+            decoding="async"
             alt="Luca Invernizzi"
-            format="webp"
-            sizes="112px"
-            densities="x1 x2"
-            placeholder
             class="w-full h-full object-cover"
-          />
+          >
         </div>
       </div>
 
@@ -117,7 +115,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-[9px] bg-surface-light border border-white/[0.08] hover:border-primary/45 text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:email-outline" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="email" class="w-4 h-4 text-primary shrink-0" />
                 <span>Email</span>
               </span>
               <span class="font-mono text-xs text-text-secondary group-hover:text-primary transition-colors">luca@…</span>
@@ -130,7 +128,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2 rounded-[9px] border border-transparent hover:bg-surface-light/70 hover:border-white/[0.08] text-text-body hover:text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:school-outline" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="scholar" class="w-4 h-4 text-primary shrink-0" />
                 <span>Google Scholar</span>
               </span>
               <span class="font-mono text-xs text-text-secondary tabular-nums group-hover:text-primary transition-colors">{{ academicPaperCount }} papers</span>
@@ -143,7 +141,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2 rounded-[9px] border border-transparent hover:bg-surface-light/70 hover:border-white/[0.08] text-text-body hover:text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:google" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="google" class="w-4 h-4 text-primary shrink-0" />
                 <span>Google Research</span>
               </span>
               <span class="font-mono text-xs text-text-secondary group-hover:text-primary transition-colors">Profile</span>
@@ -156,7 +154,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2 rounded-[9px] border border-transparent hover:bg-surface-light/70 hover:border-white/[0.08] text-text-body hover:text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:github" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="github" class="w-4 h-4 text-primary shrink-0" />
                 <span>GitHub</span>
               </span>
               <span class="font-mono text-xs text-text-secondary group-hover:text-primary transition-colors">@invernizzi</span>
@@ -169,7 +167,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2 rounded-[9px] border border-transparent hover:bg-surface-light/70 hover:border-white/[0.08] text-text-body hover:text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:linkedin" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="linkedin" class="w-4 h-4 text-primary shrink-0" />
                 <span>LinkedIn</span>
               </span>
               <span class="font-mono text-xs text-text-secondary group-hover:text-primary transition-colors">/in/lucainvernizzi</span>
@@ -182,7 +180,7 @@
               class="flex items-center justify-between gap-3 px-3 py-2 rounded-[9px] border border-transparent hover:bg-surface-light/70 hover:border-white/[0.08] text-text-body hover:text-text-primary transition-colors group"
             >
               <span class="inline-flex items-center gap-2.5 text-[14.5px] font-medium">
-                <LazyUIcon hydrate-on-visible name="mdi:twitter" class="w-4 h-4 text-primary shrink-0" />
+                <ContactIcon name="twitter" class="w-4 h-4 text-primary shrink-0" />
                 <span>Twitter</span>
               </span>
               <span class="font-mono text-xs text-text-secondary group-hover:text-primary transition-colors">@invernizzi</span>
@@ -195,9 +193,7 @@
 </template>
 
 <script setup lang="ts">
-const publicationsStore = usePublicationsStore();
-
-const academicPaperCount = computed(
-  () => publicationsStore.recentPublications.filter((p) => !p.openSource).length,
-);
+const {
+  public: { academicPaperCount },
+} = useRuntimeConfig();
 </script>

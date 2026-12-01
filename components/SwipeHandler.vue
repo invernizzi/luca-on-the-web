@@ -2,9 +2,8 @@
   <div
     ref="swipeEl"
     class="touch-pan-y overflow-x-hidden w-full"
-    @touchstart="handleTouchStart"
-    @touchmove="handleTouchMove"
-    @touchend="handleTouchEnd"
+    @touchstart.passive="handleTouchStart"
+    @touchend.passive="handleTouchEnd"
   >
     <slot />
   </div>
@@ -95,12 +94,6 @@ const handleTouchStart = (e: TouchEvent) => {
   touchStartX.value = e.touches[0]?.clientX || 0
   touchStartY.value = e.touches[0]?.clientY || 0
   swipingInProgress.value = true
-}
-
-const handleTouchMove = (_e: TouchEvent) => {
-  if (!swipingInProgress.value || props.disabled) return
-  
-  // Optional: add visual feedback during swipe
 }
 
 const handleTouchEnd = (e: TouchEvent) => {

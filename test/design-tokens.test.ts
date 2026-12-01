@@ -24,6 +24,7 @@ const require = createRequire(import.meta.url);
 
 /** Colour tokens (`--color-<token>`) that `@theme` must declare. */
 const COLOR_TOKENS = [
+  'primary',
   'background',
   'surface',
   'surface-light',
@@ -43,12 +44,8 @@ const FONT_FAMILIES: Record<string, string> = {
 
 type LoadStylesheet = NonNullable<Parameters<typeof compile>[1]>['loadStylesheet'];
 
-/** Resolves `@import`s like the Vite plugin does, minus Nuxt UI's build-time virtual CSS. */
+/** Resolves `@import`s like the Vite plugin does. */
 const loadStylesheet: LoadStylesheet = async (id, base) => {
-  if (id === '@nuxt/ui') {
-    // Assembled by Nuxt from `#build/ui.css`; it defines no token of ours.
-    return { path: id, base, content: '' };
-  }
   const path = id.startsWith('.')
     ? resolve(base, id)
     : require.resolve(id === 'tailwindcss' ? 'tailwindcss/index.css' : id);
