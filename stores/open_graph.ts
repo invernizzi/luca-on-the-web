@@ -1,6 +1,8 @@
 import { defineStore } from "pinia";
 
 export const useOpenGraphStore = defineStore("open_graph", () => {
+  const route = useRoute();
+
   // --- State ---
   const personGivenName = ref("Luca");
   const personFamilyName = ref("Invernizzi");
@@ -42,7 +44,6 @@ export const useOpenGraphStore = defineStore("open_graph", () => {
   };
 
   const getPageName = computed(() => {
-    const route = useRoute();
     const routeName = String(route.name);
     if (routeName === "index") return null;
     return (
@@ -62,8 +63,7 @@ export const useOpenGraphStore = defineStore("open_graph", () => {
   });
 
   const currentPageUrl = computed(() => {
-    const route = useRoute();
-    return `${siteUrl.value}${route.fullPath}`;
+    return `${siteUrl.value}${route.path}`;
   });
   
   return {

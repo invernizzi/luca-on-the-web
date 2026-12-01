@@ -111,7 +111,7 @@ onBeforeUnmount(() => {
 .page-slide-right-leave-active,
 .page-slide-left-enter-active,
 .page-slide-left-leave-active {
-  transition: all 0.3s ease-out;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
   position: relative;
   z-index: 10;
 }

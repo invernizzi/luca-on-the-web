@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { defineStore, skipHydrate } from 'pinia'
+import { shallowRef } from 'vue'
 
 export interface LinkItem {
   name: string
@@ -43,8 +43,8 @@ export interface CVPublication {
 }
 
 export const useCVStore = defineStore('cv', () => {
-  const title = ref('Senior Staff Research Scientist Manager at Google')
-  const professionalExperience = ref<TimelineItem[]>([
+  const title = shallowRef('Senior Staff Research Scientist Manager at Google')
+  const professionalExperience = shallowRef<TimelineItem[]>([
     {
       title: 'Senior Staff Research Scientist Manager',
       organization: 'Google Switzerland',
@@ -169,7 +169,7 @@ export const useCVStore = defineStore('cv', () => {
       description: 'Extended “Getting Things GNOME!”, a Linux desktop task manager, to support synchronization with Bugzilla, Evolution, and RememberTheMilk.'
     }
   ])
-  const education = ref<TimelineItem[]>([
+  const education = shallowRef<TimelineItem[]>([
     {
       title: 'Executive Master of Business Administration',
       organization: 'Quantic School of Business and Technology',
@@ -232,7 +232,7 @@ export const useCVStore = defineStore('cv', () => {
       gpa: '110/110 cum laude with excellence path'
     }
   ])
-  const openSourceContributions = ref<TimelineItem[]>([
+  const openSourceContributions = shallowRef<TimelineItem[]>([
     {
       title: 'Core Developer & Mentor',
       organization: 'The GNOME Foundation',
@@ -258,7 +258,7 @@ export const useCVStore = defineStore('cv', () => {
       description: 'Created tools used by companies including Lastline and Google, such as HTTP support for Scapy and Chrisper (a style-checker for academic papers). Contributed to Player/Stage, Flask-Security, and Eucalyptus.'
     }
   ])
-  const competitions = ref<TimelineItem[]>([
+  const competitions = shallowRef<TimelineItem[]>([
     {
       title: 'European Cyber Cup',
       organization: 'EC2',
@@ -314,7 +314,7 @@ export const useCVStore = defineStore('cv', () => {
       description: 'Built a hexapod robot with a student team, won a €40k grant, and reached the finals of the European Space Agency’s Robotics Challenge.'
     }
   ])
-  const awards = ref<TimelineItem[]>([
+  const awards = shallowRef<TimelineItem[]>([
     {
       title: 'Pwnie Award',
       organization: '',
@@ -328,7 +328,7 @@ export const useCVStore = defineStore('cv', () => {
       description: 'For the Credential Alerting system that automatically detects and disables leaked service account keys.'
     }
   ])
-  const selectedPublications = ref<CVPublication[]>([
+  const selectedPublications = shallowRef<CVPublication[]>([
     {
       title: 'BareDroid: Large-Scale Analysis of Android Apps on Real Devices',
       authors: 'S. Mutti, Y. Fratantonio, A. Bianchi, J. Corbetta, L. Invernizzi, D. Kirat, C. Kruegel, G. Vigna',
@@ -352,21 +352,21 @@ export const useCVStore = defineStore('cv', () => {
       award: 'AT&T NYU CSAW Best Security Paper ’12 finalist'
     }
   ])
-  const patents = ref<Patent[]>([
+  const patents = shallowRef<Patent[]>([
     {
       title: 'Detecting Malware Infestations in Large-Scale Networks',
       authors: 'L. Invernizzi, S. Miskovic, R. Torres, S. Saha, S. Lee, M. Mellia, C. Kruegel, G. Vigna',
       number: 'United States Patent 8959643'
     }
   ])
-  const pressItems = ref<PressItem[]>([
+  const pressItems = shallowRef<PressItem[]>([
     { title: 'New detection system spots zero-day malware', source: 'Net Security' },
     { title: 'Zoom out for a view of malware, say boffins', source: 'The Register' },
     { title: 'UCSB Security Researchers To Help Too-Trusting Smartphone App Users', source: 'Campus Technology' },
     { title: 'World’s Largest Computer Hacking Contest Happening at UCSB', source: 'KEYT' },
     { title: 'Cyberteams duke it out in the World Series of hacking', source: 'CNBC' }
   ])
-  const contactInfo = ref<ContactItem[]>([
+  const contactInfo = shallowRef<ContactItem[]>([
     { type: 'email', value: 'luca@lucainvernizzi.net' },
     { type: 'twitter', value: '@invernizzi', link: 'https://twitter.com/invernizzi' },
     { type: 'linkedin', value: 'lucainvernizzi', link: 'https://www.linkedin.com/in/lucainvernizzi' },
@@ -374,15 +374,15 @@ export const useCVStore = defineStore('cv', () => {
   ])
 
   return {
-    title,
-    professionalExperience,
-    education,
-    openSourceContributions,
-    competitions,
-    awards,
-    selectedPublications,
-    patents,
-    pressItems,
-    contactInfo
+    title: skipHydrate(title),
+    professionalExperience: skipHydrate(professionalExperience),
+    education: skipHydrate(education),
+    openSourceContributions: skipHydrate(openSourceContributions),
+    competitions: skipHydrate(competitions),
+    awards: skipHydrate(awards),
+    selectedPublications: skipHydrate(selectedPublications),
+    patents: skipHydrate(patents),
+    pressItems: skipHydrate(pressItems),
+    contactInfo: skipHydrate(contactInfo)
   }
 })

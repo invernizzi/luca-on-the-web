@@ -40,14 +40,11 @@
         </div>
       </nav>
     </div>
-
-    <NavbarUnderline />
   </header>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from "vue-router";
-import NavbarUnderline from "./NavbarUnderline.vue";
 
 const navItems = [
   {
@@ -89,5 +86,26 @@ const isActive = (path: string): boolean =>
 .nav-link {
   position: relative;
   white-space: nowrap;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 220ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 </style>

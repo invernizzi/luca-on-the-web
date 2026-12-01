@@ -43,10 +43,21 @@
             </div>
 
             <span
-              class="w-[30px] h-[30px] rounded-[8px] bg-primary/[0.12] border border-primary/[0.38] text-primary inline-flex items-center justify-center shrink-0 text-sm group-hover:bg-primary group-hover:text-background transition-colors"
+              class="w-[30px] h-[30px] rounded-[8px] bg-primary/[0.12] border border-primary/[0.38] text-primary inline-flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-background transition-colors"
               aria-hidden="true"
             >
-              ↗
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-3.5 h-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
             </span>
           </a>
         </div>

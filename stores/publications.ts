@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import { defineStore, skipHydrate } from 'pinia';
+import { shallowRef, computed } from 'vue';
 import { ProjectId } from '@/stores/projects';
 import scholarPublications from '../assets/scholar_publications.json';
 
@@ -326,7 +326,7 @@ const mergePublicationData = (): Publication[] => {
 
 export const usePublicationsStore = defineStore('publications', () => {
   // State
-  const recentPublications = ref<Publication[]>(mergePublicationData());
+  const recentPublications = shallowRef<Publication[]>(mergePublicationData());
 
   // Getters
   const groupedPublications = computed(() => {
@@ -357,7 +357,7 @@ export const usePublicationsStore = defineStore('publications', () => {
 
   // Return state and getters
   return {
-    recentPublications,
+    recentPublications: skipHydrate(recentPublications),
     groupedPublications,
     allCategories
   };

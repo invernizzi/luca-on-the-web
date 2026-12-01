@@ -99,9 +99,9 @@
         </p>
 
         <div class="mt-auto pt-3.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
-          <TagPill v-for="tag in project.tags" :key="tag">
+          <span v-for="tag in project.tags" :key="tag" class="tag-pill">
             {{ tag }}
-          </TagPill>
+          </span>
         </div>
       </CardComponent>
     </div>
@@ -202,9 +202,9 @@
         </p>
 
         <div class="mt-auto pt-3.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
-          <TagPill v-for="tag in project.tags" :key="tag">
+          <span v-for="tag in project.tags" :key="tag" class="tag-pill">
             {{ tag }}
-          </TagPill>
+          </span>
         </div>
       </CardComponent>
     </div>
@@ -274,10 +274,19 @@ const projectActionLinks = (
 const projectPressLinks = (project: Project): OnlineItem[] =>
   (project.urls ?? []).filter((u) => u.type === "news");
 
-const projectPapers = (projectId: ProjectId) =>
-  publicationsStore.recentPublications.filter(
-    (p: Publication) => p.projectId === projectId,
-  );
+const papersByProject = computed(() => {
+  const map = new Map<ProjectId, Publication[]>();
+  for (const pub of publicationsStore.recentPublications) {
+    if (!pub.projectId) continue;
+    const list = map.get(pub.projectId);
+    if (list) list.push(pub);
+    else map.set(pub.projectId, [pub]);
+  }
+  return map;
+});
+
+const projectPapers = (projectId: ProjectId): Publication[] =>
+  papersByProject.value.get(projectId) ?? [];
 
 const shortVenueName = (venue?: string): string => {
   if (!venue) return "Paper";

@@ -14,7 +14,19 @@
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[13px] font-medium bg-primary/[0.12] text-primary border border-primary/[0.38] hover:bg-primary/[0.20] hover:border-primary/60 transition-colors"
       >
         <span>Google Scholar</span>
-        <span aria-hidden="true">↗</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-3.5 h-3.5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17L17 7M8 7h9v9" />
+        </svg>
       </NuxtLink>
     </div>
 
@@ -42,7 +54,7 @@
         </button>
 
         <button
-          v-for="category in publicationsStore.allCategories"
+          v-for="category in allCategories"
           :key="category"
           type="button"
           :aria-pressed="selectedCategory === category"
@@ -79,22 +91,48 @@
         </h2>
 
         <div class="grid grid-cols-1 gap-3.5">
-          <CardComponent
+          <article
             v-for="pub in yearGroup.publications"
             :id="pub.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')"
             :key="pub.title"
-            class="scroll-mt-24"
-            :title="pub.title"
-            title-size="small"
-            heading-tag="h3"
-            :to="pub.link"
-            :compact="true"
-            :full-height="false"
-            :interactive="Boolean(pub.link)"
-            :accent="Boolean(pub.award) || isHighlighted(pub.title)"
+            class="scroll-mt-24 bg-surface/95 card-rim rounded-[14px] border border-white/[0.09] px-5 py-5 sm:px-6 flex flex-col transition-colors duration-200"
+            :class="[
+              Boolean(pub.award) || isHighlighted(pub.title) ? 'card-accent' : '',
+              pub.link ? 'hover:border-primary/45' : '',
+            ]"
           >
+            <h3 class="font-display font-semibold text-text-primary text-[18px] leading-[1.32] tracking-[-0.015em] mb-2">
+              <a
+                v-if="pub.link"
+                :href="pub.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-primary transition-colors"
+              >
+                <span>{{ pub.title }}</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="inline-block w-3.5 h-3.5 text-primary ml-1.5 align-[-0.1em]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg>
+              </a>
+              <span v-else>{{ pub.title }}</span>
+            </h3>
+
             <p class="text-sm text-text-body leading-[1.5] mb-3">
-              <HighlightAuthor :authors="pub.authors || []" />
+              <template v-for="(author, aIdx) in pub.authors || []" :key="`${author}-${aIdx}`">
+                <span v-if="isHighlightedAuthor(author)" class="font-semibold text-primary">{{ author }}</span>
+                <template v-else>{{ author }}</template>
+                <template v-if="aIdx < (pub.authors?.length || 0) - 1">, </template>
+              </template>
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 text-[13px]">
@@ -127,9 +165,9 @@
                 {{ pub.citations === 1 ? 'citation' : 'citations' }}
               </span>
 
-              <TagPill v-for="category in pub.categories" :key="category">
+              <span v-for="category in pub.categories" :key="category" class="tag-pill">
                 {{ category }}
-              </TagPill>
+              </span>
 
               <a
                 v-if="pub.pdf"
@@ -152,7 +190,7 @@
                 <span>PDF</span>
               </a>
             </div>
-          </CardComponent>
+          </article>
         </div>
       </section>
     </div>
@@ -175,7 +213,19 @@
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[12.5px] font-medium bg-primary/[0.12] text-primary border border-primary/[0.38] hover:bg-primary/[0.20] hover:border-primary/60 transition-colors shrink-0"
         >
           <span>GitHub Profile</span>
-          <span aria-hidden="true">↗</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-3.5 h-3.5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17L17 7M8 7h9v9" />
+          </svg>
         </NuxtLink>
       </div>
 
@@ -194,22 +244,47 @@
           </div>
 
           <div class="grid grid-cols-1 gap-3.5">
-            <CardComponent
+            <article
               v-for="pub in yearGroup.publications"
               :id="pub.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')"
               :key="pub.title"
-              class="scroll-mt-24"
-              :title="pub.title"
-              title-size="small"
-              heading-tag="h3"
-              :to="pub.link"
-              :compact="true"
-              :full-height="false"
-              :interactive="Boolean(pub.link)"
-              :accent="isHighlighted(pub.title)"
+              class="scroll-mt-24 bg-surface/95 card-rim rounded-[14px] border border-white/[0.09] px-5 py-5 sm:px-6 flex flex-col transition-colors duration-200"
+              :class="[
+                isHighlighted(pub.title) ? 'card-accent' : '',
+                pub.link ? 'hover:border-primary/45' : '',
+              ]"
             >
+              <h3 class="font-display font-semibold text-text-primary text-[18px] leading-[1.32] tracking-[-0.015em] mb-2">
+                <a
+                  v-if="pub.link"
+                  :href="pub.link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-primary transition-colors"
+                >
+                  <span>{{ pub.title }}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="inline-block w-3.5 h-3.5 text-primary ml-1.5 align-[-0.1em]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </a>
+                <span v-else>{{ pub.title }}</span>
+              </h3>
               <p v-if="pub.authors && pub.authors.length > 0" class="text-sm text-text-body mb-2">
-                <HighlightAuthor :authors="pub.authors" />
+                <template v-for="(author, aIdx) in pub.authors" :key="`${author}-${aIdx}`">
+                  <span v-if="isHighlightedAuthor(author)" class="font-semibold text-primary">{{ author }}</span>
+                  <template v-else>{{ author }}</template>
+                  <template v-if="aIdx < pub.authors.length - 1">, </template>
+                </template>
               </p>
               <p v-if="pub.description" class="text-sm text-text-body leading-[1.55] mb-3">
                 {{ pub.description }}
@@ -221,9 +296,17 @@
                 <span
                   v-if="statsForRepo(pub.link)"
                   :title="`${statsForRepo(pub.link)?.starsFormatted} GitHub stars · ${statsForRepo(pub.link)?.forksFormatted} forks`"
-                  class="font-mono text-xs px-2 py-0.5 rounded-[6px] whitespace-nowrap tabular-nums border text-primary bg-primary/[0.12] border-primary/[0.38] font-medium"
+                  class="inline-flex items-center gap-1 font-mono text-xs px-2 py-0.5 rounded-[6px] whitespace-nowrap tabular-nums border text-primary bg-primary/[0.12] border-primary/[0.38] font-medium"
                 >
-                  ★ {{ statsForRepo(pub.link)?.starsFormatted }} stars
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-3 h-3 fill-current shrink-0"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z" />
+                  </svg>
+                  <span>{{ statsForRepo(pub.link)?.starsFormatted }} stars</span>
                 </span>
                 <span
                   v-if="pub.citations"
@@ -237,11 +320,11 @@
                   {{ pub.citations.toLocaleString('en-US') }}
                   {{ pub.citations === 1 ? 'citation' : 'citations' }}
                 </span>
-                <TagPill v-for="category in pub.categories" :key="category">
+                <span v-for="category in pub.categories" :key="category" class="tag-pill">
                   {{ category }}
-                </TagPill>
+                </span>
               </div>
-            </CardComponent>
+            </article>
           </div>
         </div>
       </div>
@@ -257,6 +340,7 @@ import type { PublicationCategory } from '~/stores/publications'
 import { NuxtLink } from '#components'
 
 const publicationsStore = usePublicationsStore()
+const { allCategories } = storeToRefs(publicationsStore)
 const { statsForRepo } = useGithubStats()
 const route = useRoute()
 const highlightedPublication = ref<string | null>(null)
@@ -273,6 +357,11 @@ const isHighlighted = (title: string) => {
 
 const pdfFilename = (pdfPath: string): string =>
   pdfPath.split('/').pop() || 'paper.pdf'
+
+const isHighlightedAuthor = (author: string): boolean => {
+  const normalized = author.trim().toLowerCase()
+  return normalized.includes('invernizzi') || normalized === 'sec-gemini team'
+}
 
 const allFilteredPublications = computed(() => {
   let publications = [...publicationsStore.recentPublications]

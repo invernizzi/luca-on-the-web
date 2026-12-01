@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@nuxt/ui";
 
 /*
  * Design tokens.
@@ -15,7 +14,7 @@
  * nuxt.config.ts.
  */
 @theme static {
-  --ui-primary: #ff9d02;
+  --color-primary: #ff9d02;
 
   --color-background: #0d0d0f;
   --color-surface: #151518;
@@ -38,18 +37,28 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1 {
     text-wrap: balance;
   }
 
   a:focus-visible,
   button:focus-visible,
   select:focus-visible {
-    outline: 2px solid var(--ui-primary);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tag-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-light);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
   }
 }
 

@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { defineStore, skipHydrate } from 'pinia'
+import { shallowRef } from 'vue'
 
 export enum ProjectId {
     SECGEMINI = 'secgemini',
@@ -44,7 +44,7 @@ export interface Project {
 
 export const useProjectsStore = defineStore('projects', () => {
     // State
-    const projects = ref<Project[]>([
+    const projects = shallowRef<Project[]>([
         {
             id: ProjectId.CREDENTIAL_ALERTING,
             title: 'Credential Alerting',
@@ -366,7 +366,7 @@ export const useProjectsStore = defineStore('projects', () => {
 
     // Return state and getters
     return {
-        projects,
+        projects: skipHydrate(projects),
         getProjectById
     };
 });

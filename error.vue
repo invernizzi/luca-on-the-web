@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-background text-text-primary flex flex-col items-center justify-center px-5 py-16">
+  <main class="min-h-screen bg-background text-text-primary flex flex-col items-center justify-center px-5 py-16">
     <div class="w-full max-w-xl">
       <CardComponent :interactive="false" :accent="true" :full-height="false">
         <div class="py-4 text-center">
@@ -58,7 +58,7 @@
         </div>
       </CardComponent>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">

@@ -15,14 +15,12 @@ updates:
       framework:
         patterns:
           - "@nuxt/*"
-          - "@unhead/*"
           - "@testing-library/*"
           - "@vitejs/*"
           - "@types/*"
           - "vitest"
           - "vite"
           - "eslint"
-          - "sass*"
           - "pinia*"
           - "playwright*"
           - "typescript"
