@@ -27,6 +27,10 @@ updates:
       cloud:
         patterns:
           - "wrangler"
+    ignore:
+      # typescript-eslint and vue-tsc do not support TypeScript 7 yet
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
   
   - package-ecosystem: "github-actions"
     directory: "/"
